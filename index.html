@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sitio web oficial de Do Norte Gastrobar en Teruel. Tapas, vinos y la mejor gastronomía del norte.">
+    <meta name="robots" content="index, follow">
+    <title>Do Norte Gastrobar | Teruel</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Paleta Ajustada y Segura */
+            --primary-color: #1B4F72; 
+            --secondary-color: #CD853F; 
+            --dark-bg: #151515; 
+            --light-bg: #F8F9FA; 
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; }
+
+        /* --- PRELOADER (Simplificado para evitar bloqueos) --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color) !important;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-brand span { color: var(--secondary-color); font-style: italic; }
+
+        .nav-link {
+            color: #555 !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin: 0 10px;
+            letter-spacing: 1px;
+        }
+
+        .nav-link:hover { color: var(--secondary-color) !important; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 90vh; /* Altura ajustada */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            /* Fondo seguro y optimizado */
+            background: linear-gradient(rgba(27, 79, 114, 0.7), rgba(21, 21, 21, 0.6)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        .btn-custom {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid var(--secondary-color);
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-custom:hover {
+            background-color: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 35px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-radius: 0;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- SECCIONES --- */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2rem; color: var(--primary-color); }
+        .section-title span { display: inline-block; width: 60px; height: 3px; background-color: var(--secondary-color); margin-top: 10px; }
+
+        /* --- RESERVAS (SAFE MODE) --- */
+        .reservation-info-card {
+            background: white;
+            padding: 40px;
+            border: 1px solid #eee;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .contact-method {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 8px;
+        }
+
+        /* --- GALERIA --- */
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .gallery-item h5 { margin-top: 15px; color: var(--primary-color); font-weight: 700; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #1a1a1a; color: #aaa; padding: 50px 0; text-align: center; }
+        
+        /* Utility */
+        .hidden { opacity: 0; pointer-events: none; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-utensils"></i></div>
+        <div class="loader-text">Do Norte</div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">DO NORTE <span>Gastrobar</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#carta">Carta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reservas">Reservas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container">
+            <h1>Sabor del Norte en Teruel</h1>
+            <p>Una experiencia gastronómica entre el Atlántico y Aragón.</p>
+            <a href="#reservas" class="btn btn-custom">Reservar Mesa</a>
+        </div>
+    </header>
+
+    <section id="reservas" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Reservas</h2>
+                <span></span>
+                <p class="mt-3 text-muted">Asegura tu mesa de forma directa y sin esperas.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="reservation-info-card">
+                        <h3 class="mb-4">¿Quieres visitarnos?</h3>
+                        <p>Para ofrecerte la mejor atención, gestionamos nuestras reservas directamente por teléfono o WhatsApp. Así podemos confirmarte la disponibilidad al instante.</p>
+                        
+                        <div class="row mt-5">
+                            <div class="col-md-6">
+                                <div class="contact-method">
+                                    <i class="fas fa-phone-alt fa-2x mb-3" style="color: var(--primary-color);"></i>
+                                    <h5>Llámanos</h5>
+                                    <p class="small text-muted">Confirmación inmediata</p>
+                                    <a href="tel:+34978000000" class="btn btn-outline-custom w-100">978 00 00 00</a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-method">
+                                    <i class="fab fa-whatsapp fa-2x mb-3" style="color: #25D366;"></i>
+                                    <h5>WhatsApp</h5>
+                                    <p class="small text-muted">Escríbenos para reservar</p>
+                                    <a href="https://wa.me/34600000000" target="_blank" class="btn btn-custom w-100" style="background-color: #25D366; border-color: #25D366;">Enviar Mensaje</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="carta">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Platos</h2>
+                <span></span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" alt="Pulpo" class="gallery-img">
+                    <h5>Pulpo a Feira</h5>
+                    <p class="text-muted small">Con cachelos y pimentón de la Vera.</p>
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" alt="Tapas" class="gallery-img">
+                    <h5>Tapas de Autor</h5>
+                    <p class="text-muted small">Selección diaria del chef.</p>
+                </div>
+                <div class="col-md-4 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Vino" class="gallery-img">
+                    <h5>Bodega Selecta</h5>
+                    <p class="text-muted small">Los mejores vinos D.O.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <h2 class="mb-4" style="color: var(--primary-color);">Encuéntranos</h2>
+                    <p class="mb-4">Estamos ubicados en el corazón de Teruel, en la zona del Tozal. El lugar perfecto para empezar o terminar tu día.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-3" style="color: var(--secondary-color);"></i> C. de Joaquín Costa, 12, Teruel</li>
+                        <li class="mb-3"><i class="fas fa-clock me-3" style="color: var(--secondary-color);"></i> Mar-Dom: 12:30 - Cierre</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-3" style="color: var(--secondary-color);"></i> info@donorteteruel.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div style="width: 100%; height: 400px; background: #ddd;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3016.963496960854!2d-1.109867684589921!3d40.34246997937402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5db7f565555555%3A0x5555555555555555!2sTeruel!5e0!3m2!1ses!2ses!4v1600000000000!5m2!1ses!2ses" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="mb-2">Do Norte Gastrobar &copy; 2024</p>
+            <div class="social-icons">
+                <a href="#" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Preloader simple y efectivo
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
